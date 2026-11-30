@@ -1,0 +1,192 @@
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Waves, Sprout, Users, MapPin, Globe2 } from 'lucide-react';
+import { SectionHeading } from '@/components/section-heading';
+import { FeatureCard } from '@/components/feature-card';
+
+const pillars = [
+  { icon: Sprout, title: 'Cultural heritage', text: 'Living practices, memory, and intergenerational knowledge.' },
+  { icon: Waves, title: 'Ocean sustainability', text: 'Coastal livelihoods shaped by changing seas and seasons.' },
+  { icon: Users, title: 'Community voices', text: 'People and knowledge holders at the center of the story.' },
+  { icon: Globe2, title: 'Digital preservation', text: 'Technology that helps knowledge travel across generations.' },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <section className='hero-surface relative isolate overflow-hidden text-white'>
+        <div className='absolute inset-0 -z-10 opacity-40 wave-line' />
+        <div className='container-wide grid min-h-[650px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_.95fr]'>
+          <div className='max-w-2xl'>
+            <p className='eyebrow text-seafoam'>Bali, Indonesia · Living coastal heritage</p>
+            <h1 className='display mt-7 text-6xl sm:text-7xl lg:text-[88px]'>
+              Every Grain
+              <br />
+              <span className='text-sand'>Has A Story.</span>
+            </h1>
+            <p className='mt-8 max-w-xl text-xl leading-8 text-white/90'>
+              The world produces millions of tons of salt every year. <strong className='font-semibold text-white'>Uyah-Uku preserves the people, knowledge, and coastal culture behind it.</strong>
+            </p>
+            <p className='mt-5 max-w-lg text-sm leading-7 text-white/65'>
+              Traditional salt-making communities in Bali carry generations of knowledge shaped by the sea. We document and preserve these living stories for future generations.
+            </p>
+            <div className='mt-9 flex flex-wrap gap-3'>
+              <Link href='/stories' className='inline-flex items-center gap-3 rounded-full bg-sand px-6 py-3 text-sm font-bold text-ocean-950 transition hover:bg-white'>
+                Explore Stories <ArrowRight size={17} />
+              </Link>
+              <Link href='/salt-makers' className='inline-flex items-center gap-3 rounded-full border border-white/50 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10'>
+                Meet The Salt Makers <ArrowUpRight size={17} />
+              </Link>
+            </div>
+          </div>
+          <div className='relative'>
+            <div className='absolute -inset-5 rounded-[2rem] border border-seafoam/20' />
+            <div className='relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/20 bg-gradient-to-br from-[#8BD3E6] via-[#087EAE] to-[#062B49] p-7 shadow-2xl'>
+              <div className='self-center text-center'>
+                <div className='mx-auto mb-5 grid h-36 w-36 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-sm'>
+                  <Waves size={76} strokeWidth={1} className='text-white' />
+                </div>
+                <p className='font-display text-3xl text-white'>People. Place. Practice.</p>
+                <p className='mt-2 text-sm text-white/70'>A living relationship with the sea.</p>
+              </div>
+              <div className='flex items-end justify-between border-t border-white/25 pt-4 text-xs text-white/75'>
+                <span>Traditional coastal knowledge</span>
+                <span>UYAH-UKU</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className='absolute bottom-0 left-0 h-2 w-full bg-gradient-to-r from-seafoam via-turquoise to-sand' />
+      </section>
+
+      <section className='bg-paper py-16'>
+        <div className='container-wide grid gap-8 md:grid-cols-4'>
+          {pillars.map(({ icon: Icon, title, text }) => (
+            <div key={title} className='flex gap-4 border-b border-ocean-950/10 pb-5 md:border-b-0 md:border-r md:pr-5'>
+              <Icon className='mt-1 shrink-0 text-turquoise' size={28} strokeWidth={1.5} />
+              <div>
+                <h2 className='font-semibold'>{title}</h2>
+                <p className='mt-2 text-sm leading-6 text-ocean-950/60'>{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className='py-24'>
+        <div className='container-wide grid gap-12 lg:grid-cols-[.8fr_1.2fr]'>
+          <SectionHeading
+            eyebrow='Why Uyah-Uku exists'
+            title='The world knows salt as a commodity.'
+            description='We want the world to know the people behind it. The knowledge held in coastal communities is part of our shared cultural and environmental heritage.'
+          />
+          <div className='grid gap-5 sm:grid-cols-2'>
+            {[
+              ['We document knowledge', 'Traditional practices and local observations deserve to be recorded with care.'],
+              ['We preserve memory', 'Oral histories connect past generations with the people who will come next.'],
+              ['We amplify voices', 'Community members should shape how their stories are told and shared.'],
+              ['We connect generations', 'Digital tools can help young people discover and value coastal heritage.'],
+            ].map(([t, d], i) => (
+              <div key={t} className='rounded-xl border border-ocean-950/10 bg-white p-6'>
+                <span className='eyebrow text-turquoise'>0{i + 1}</span>
+                <h3 className='mt-4 font-display text-2xl'>{t}</h3>
+                <p className='mt-3 text-sm leading-6 text-ocean-950/60'>{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className='bg-ocean-950 py-24 text-white'>
+        <div className='container-wide'>
+          <SectionHeading
+            eyebrow='Explore the platform'
+            title='A living archive of people, place, and knowledge.'
+            description='Discover the coastal communities, stories, and knowledge systems that make traditional sea salt heritage meaningful.'
+            light
+          />
+          <div className='mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3'>
+            <FeatureCard
+              number='01 / PEOPLE'
+              title='Meet the Salt Makers'
+              description='Personal stories, family histories, interviews, and portraits of knowledge holders.'
+              href='/salt-makers'
+              tone='dark'
+            />
+            <FeatureCard
+              number='02 / PLACE'
+              title='Salt Atlas of Bali'
+              description='Explore Amed, Kusamba, and Tejakula through local histories and field documentation.'
+              href='/salt-atlas'
+              tone='dark'
+            />
+            <FeatureCard number='03 / STORY' title='Stories from the Coast' description='Documentary essays about work, memory, change, and life beside the sea.' href='/stories' tone='dark' />
+            <FeatureCard
+              number='04 / KNOWLEDGE'
+              title='Living Knowledge Archive'
+              description='A growing collection of techniques, terminology, practices, and oral histories.'
+              href='/knowledge'
+              tone='dark'
+            />
+            <FeatureCard
+              number='05 / OCEAN'
+              title='Ocean & Climate Journal'
+              description='Community observations of weather, seasons, harvest conditions, and coastal change.'
+              href='/ocean-journal'
+              tone='dark'
+            />
+            <FeatureCard
+              number='06 / FUTURE'
+              title='Digital Preservation Lab'
+              description='Explore how responsible technology can support community-led preservation.'
+              href='/preservation-lab'
+              tone='dark'
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className='py-24'>
+        <div className='container-wide grid items-center gap-12 lg:grid-cols-2'>
+          <div className='rounded-2xl bg-[#] p-D9F0F79 md:p-12'>
+            <MapPin className='text-ocean-800' size={30} />
+            <p className='eyebrow mt-6 text-ocean-800'>Salt Atlas of Bali</p>
+            <h2 className='display mt-3 text-5xl'>Knowledge is rooted in place.</h2>
+            <p className='mt-5 text-sm leading-7 text-ocean-950/70'>
+              Amed, Kusamba, and Tejakula are starting points for documenting the diversity of Bali&apos;s coastal salt-making heritage. Each place has its own histories, environments, and knowledge
+              holders.
+            </p>
+            <Link href='/salt-atlas' className='mt-8 inline-flex items-center gap-2 rounded-full bg-ocean-950 px-5 py-3 text-sm font-semibold text-white'>
+              Explore the Atlas <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className='grid gap-4'>
+            {['Amed', 'Kusamba', 'Tejakula'].map((place, i) => (
+              <Link href='/salt-atlas' key={place} className='group flex items-center justify-between border-b border-ocean-950/15 py-5'>
+                <div>
+                  <p className='eyebrow text-turquoise'>0{i + 1} · Bali, Indonesia</p>
+                  <h3 className='mt-1 font-display text-3xl'>{place}</h3>
+                </div>
+                <ArrowUpRight className='text-turquoise transition group-hover:-translate-y-1 group-hover:translate-x-1' />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className='wave-line bg-[#e7f0eb] py-20'>
+        <div className='container-wide text-center'>
+          <p className='eyebrow text-turquoise'>Our belief</p>
+          <h2 className='display mx-auto mt-5 max-w-4xl text-4xl leading-tight md:text-6xl'>
+            The world measures salt in tons.
+            <br />
+            <span className='text-turquoise'>We preserve the knowledge of the people behind it.</span>
+          </h2>
+          <p className='mx-auto mt-7 max-w-2xl text-sm leading-7 text-ocean-950/65'>Technology is our bridge. Community is our foundation. The sea is our shared future.</p>
+          <Link href='/about' className='mt-8 inline-flex items-center gap-2 rounded-full bg-ocean-950 px-6 py-3 text-sm font-semibold text-white'>
+            Discover our mission <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}

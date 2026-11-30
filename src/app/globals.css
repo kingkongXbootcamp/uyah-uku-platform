@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme {
+  /* PRIMARY OCEAN COLORS */
+  --color-ocean-950: #062b49;
+  --color-ocean-900: #063b63;
+  --color-ocean-800: #075985;
+
+  /* BLUE ACCENTS */
+  --color-turquoise: #087eae;
+  --color-seafoam: #8bd3e6;
+
+  /* NATURAL COLORS */
+  --color-sand: #e8d8bc;
+  --color-paper: #f5fafc;
+
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ocean-950);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: #8bd3e6;
+  color: #062b49;
+}
+
+.container-wide {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* DEEP OCEAN HERO */
+
+.hero-surface {
+  background:
+    linear-gradient(90deg, rgba(3, 30, 54, 0.97) 0%, rgba(5, 62, 99, 0.88) 50%, rgba(7, 89, 133, 0.48) 100%), radial-gradient(ellipse at 78% 35%, rgba(32, 166, 206, 0.5), transparent 42%),
+    linear-gradient(145deg, #087eae, #063b63 60%, #062b49);
+}
+
+/* OCEAN WAVE TEXTURE */
+
+.wave-line {
+  background-image: repeating-radial-gradient(ellipse at 50% 120%, transparent 0 18px, rgba(139, 211, 230, 0.16) 19px 20px, transparent 21px 34px);
+}
+
+/* GENERAL COMPONENTS */
+
+.card-image {
+  background: linear-gradient(145deg, #8bd3e6, #087eae 55%, #062b49);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #20a6ce;
+  outline-offset: 3px;
+}
