@@ -1,59 +1,228 @@
-export const pages: Record<string, { eyebrow: string; title: string; intro: string; sections: { title: string; body: string }[] }> = {
-  about: { eyebrow: "Our purpose", title: "About Uyah-Uku", intro: "A digital cultural heritage and coastal knowledge platform dedicated to documenting, preserving, and sharing the stories, traditions, and livelihoods of Bali's traditional sea salt communities.", sections: [
-    { title: "Mission", body: "To support community-led documentation and preservation of traditional coastal knowledge, cultural memory, and livelihoods." },
-    { title: "Vision", body: "A future where traditional coastal communities remain visible, valued, and active in conversations about cultural heritage and ocean sustainability." },
-    { title: "Why salt matters", body: "Salt connects everyday life with landscapes, labor, seasonal rhythms, and inherited practices. Its story is also a story about people." },
-    { title: "Why technology matters", body: "Digital tools can support documentation, discovery, translation, and intergenerational learning when governed by the communities whose knowledge is represented." }
-  ]},
-  "salt-makers": { eyebrow: "People behind the practice", title: "Meet the Salt Makers", intro: "The heart of Uyah-Uku is the people who carry coastal knowledge across generations. This section will host community-approved profiles, interviews, and photo documentation.", sections: [
-    { title: "Portraits and biographies", body: "Introduce each participant in their own words, with biography, family history, village connection, and preferred attribution." },
-    { title: "Oral histories", body: "Preserve interviews in their original language alongside reviewed transcripts and translations." },
-    { title: "Respectful representation", body: "Publish personal stories and identifiable media only with informed, purpose-specific consent." }
-  ]},
-  "salt-atlas": { eyebrow: "Place-based knowledge", title: "Salt Atlas of Bali", intro: "Explore the coastal places connected to traditional sea salt knowledge. Amed, Kusamba, and Tejakula are initial documentation areas; information should be verified with local knowledge holders.", sections: [
-    { title: "Amed", body: "A coastal area in East Bali to explore through community histories, salt-making practices, and environmental observations." },
-    { title: "Kusamba", body: "A well-known traditional salt-making area where community-approved documentation can record tools, practices, terminology, and change." },
-    { title: "Tejakula", body: "A North Bali coastal area for documenting local histories, knowledge holders, and relationships with the sea." }
-  ]},
-  stories: { eyebrow: "Documentary storytelling", title: "Stories from the Coast", intro: "Long-form stories that place people and their knowledge at the center of the narrative.", sections: [
-    { title: "A Day in the Salt Fields", body: "Follow the rhythms of a working day through the perspective of a salt maker." },
-    { title: "Beyond the Commodity", body: "Look beyond market value to the relationships, skills, and histories held in each grain." },
-    { title: "The Sea, The Sun, and The Salt", body: "Explore how weather, water, landscape, and inherited knowledge shape coastal work." },
-    { title: "The Last Generation?", body: "Investigate continuity and change without assuming that traditional practices are disappearing." }
-  ]},
-  knowledge: { eyebrow: "Community knowledge archive", title: "Living Knowledge Archive", intro: "A carefully governed digital collection of traditional techniques, local terminology, oral histories, seasonal practices, and community-approved knowledge.", sections: [
-    { title: "Techniques and practices", body: "Document methods through first-person accounts, photographs, and reviewed descriptions." },
-    { title: "Local terminology", body: "Preserve original words, pronunciation, context, and community-approved translations." },
-    { title: "Knowledge access", body: "Each record has a clear access level: public, community-reviewed, or restricted." }
-  ]},
-  "ocean-journal": { eyebrow: "Community observations", title: "Ocean & Climate Journal", intro: "A place to document observations of rainfall, wind, seasonal conditions, harvest experiences, and environmental change.", sections: [
-    { title: "Observation, not assumption", body: "Community observations are valuable records, but should be distinguished from calibrated scientific measurements." },
-    { title: "Context matters", body: "Each entry should include date, place, observer, method, units where relevant, and verification status." },
-    { title: "Long-term perspective", body: "Repeated observations can help communities and researchers explore changes over time." }
-  ]},
-  voices: { eyebrow: "Listen and learn", title: "Voices of Salt", intro: "A media space for podcasts, interviews, short films, and oral histories shared with permission.", sections: [
-    { title: "Listen to lived experience", body: "Audio stories preserve voice, expression, language, and personal perspective." },
-    { title: "Watch field stories", body: "Documentary video can show practices and places while keeping contributors in control of their representation." },
-    { title: "Original language first", body: "Where possible, preserve original recordings and provide reviewed transcripts and subtitles." }
-  ]},
-  "preservation-lab": { eyebrow: "Technology in service of culture", title: "Digital Preservation Lab", intro: "Explore practical ways that digital technology can support the documentation, care, and transmission of coastal knowledge.", sections: [
-    { title: "AI-assisted documentation", body: "AI can help draft transcriptions, translations, and metadata. Human review and contributor approval remain essential." },
-    { title: "Community mapping", body: "Maps can connect knowledge with place while protecting sensitive locations when needed." },
-    { title: "Open and durable archives", body: "Use interoperable formats, metadata, backups, and export tools to reduce dependence on a single platform." }
-  ]},
-  "future-generations": { eyebrow: "Learning across generations", title: "Future Generations", intro: "Create opportunities for young people to discover coastal culture, learn from knowledge holders, and participate in responsible heritage preservation.", sections: [
-    { title: "Learning resources", body: "Develop age-appropriate materials, vocabulary guides, photo essays, and learning activities." },
-    { title: "School partnerships", body: "Co-design learning programs with educators and participating communities." },
-    { title: "Intergenerational exchange", body: "Support respectful opportunities for young people to learn directly from experienced practitioners." }
-  ]},
-  support: { eyebrow: "Work with the community", title: "Support the Community", intro: "Uyah-Uku welcomes collaboration that strengthens community-led cultural preservation and coastal knowledge.", sections: [
-    { title: "Research partnerships", body: "Collaborate on ethical documentation, oral history, environmental observation, and digital preservation." },
-    { title: "NGO and university collaboration", body: "Develop projects with clear community priorities, shared responsibilities, and transparent outcomes." },
-    { title: "Volunteer opportunities", body: "Contribute skills in documentation, translation, education, design, technology, and research." }
-  ]},
-  contact: { eyebrow: "Start a conversation", title: "Contact Uyah-Uku", intro: "For researchers, journalists, universities, NGOs, residency programs, and international collaborators interested in cultural preservation and coastal knowledge.", sections: [
-    { title: "Research and academic enquiries", body: "Describe your research interests, intended methods, and how participating communities will be involved." },
-    { title: "Media and storytelling", body: "Explain the story you are developing, the formats involved, and how interviews or images will be used." },
-    { title: "Community collaboration", body: "Tell us what you hope to contribute and how the collaboration could support community priorities." }
-  ]}
+export const pages: Record<
+  string,
+  {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    sections: { title: string; body: string }[];
+  }
+> = {
+  about: {
+    eyebrow: 'Our purpose',
+    title: 'About Uyah-Uku',
+    intro:
+      "Initiated by independent builder Metha E Madethen, Uyah-Uku is a digital cultural heritage and ocean literacy platform documenting the living practices, coastal ecology, and resilience of Bali's traditional solar sea-salt communities.",
+    sections: [
+      {
+        title: 'Mission',
+        body: 'To preserve artisanal coastal knowledge and amplify the lived realities of small-scale Balinese salt makers whose craft depends directly on healthy marine ecosystems.',
+      },
+      {
+        title: 'Ocean health is salt purity',
+        body: 'Unlike chemically refined industrial salt, traditional solar-evaporated sea salt is a direct reflection of coastal water quality. Protecting pure sea-salt traditions means protecting nearshore waters from runoff, waste, and microplastics.',
+      },
+      {
+        title: 'Beyond mass commodity',
+        body: 'Through the real-world field case of Uyah-Uku—an independent Balinese natural sea-salt producer—this platform examines how small-batch artisans navigate industrial standardization, certification overhead, and rising transport costs.',
+      },
+      {
+        title: 'Community-governed technology',
+        body: 'Digital archives, coastal mapping, and bilingual documentation are designed to keep knowledge holders in control of how their heritage is recorded, translated, and shared across generations.',
+      },
+    ],
+  },
+  'salt-makers': {
+    eyebrow: 'People behind the practice',
+    title: 'Meet the Salt Makers',
+    intro: 'Behind every crystal of unrefined Balinese sea salt are coastal artisans balancing ancestral environmental knowledge with modern economic pressures.',
+    sections: [
+      {
+        title: 'The Uyah-Uku field case',
+        body: 'Inspired by an independent Balinese salt-making partner committed to 100% pure, additive-free solar sea salt (Naturprodukt) valued by holistic health practitioners, Uyah-Uku documents both the craft and the structural hurdles that force small producers into temporary hiatus.',
+      },
+      {
+        title: 'Guardians of coastal micro-climates',
+        body: 'Traditional makers read wind shifts, tidal cycles, and solar intensity without industrial instruments—skills passed down within coastal families and village collectives.',
+      },
+      {
+        title: 'Ethical consent & attribution',
+        body: 'In accordance with community data stewardship, personal portraits, voice recordings, and exact family plot coordinates are published only after informed, purpose-specific consent from each practitioner.',
+      },
+    ],
+  },
+  'salt-atlas': {
+    eyebrow: 'Place-based knowledge',
+    title: 'Salt Atlas of Bali',
+    intro: "Bali's coastline hosts distinct traditional salt-making micro-environments, where volcanic sand, seawater salinity, and seasonal winds shape crystal texture and mineral character.",
+    sections: [
+      {
+        title: 'Amed (East Bali)',
+        body: 'Known for hollowed coconut-trunk evaporation troughs (palungan) fed by brine filtered through dark volcanic beach sand—producing delicate, mineral-rich pyramid crystals under intense eastern sunlight.',
+      },
+      {
+        title: 'Kusamba (Southeast Bali)',
+        body: "One of Bali's oldest coastal salt-making stretches, where black volcanic shore sand acts as a natural solar collector and brine filter, connecting daily harvest rhythms directly to Indian Ocean swells.",
+      },
+      {
+        title: 'Tejakula (North Bali)',
+        body: 'Situated along the calmer Bali Sea coast, where traditional wooden channels and coastal wind patterns yield coarse, clean solar crystals prized for culinary and therapeutic use.',
+      },
+    ],
+  },
+  stories: {
+    eyebrow: 'Documentary storytelling',
+    title: 'Stories from the Coast',
+    intro: 'Field essays exploring the intersection of marine ecology, artisanal labor, and the survival of natural food heritage in Indonesia.',
+    sections: [
+      {
+        title: 'A Day in the Salt Fields',
+        body: 'From hauling seawater at dawn to raking volcanic sand beds and harvesting crystals at peak afternoon heat, a single batch of artisanal salt demands days of physical precision.',
+      },
+      {
+        title: 'Pure Naturprodukt vs. Industrial Standardization',
+        body: 'How one-size-fits-all fortification rules, flat certification expenses, and fuel-driven shipping costs squeeze independent makers of pure, unrefined sea salt out of domestic markets.',
+      },
+      {
+        title: 'The Sea, The Sun, and The Salt',
+        body: 'Why unrefined solar salt acts as an ecological barometer—requiring unpolluted coastal currents, predictable dry monsoons, and intact shoreline ecosystems.',
+      },
+      {
+        title: 'Survival Without Erasure',
+        body: 'Examining practical pathways—from therapeutic wellness niches to cultural heritage recognition—so traditional coastal artisans can sustain their livelihoods without abandoning purity.',
+      },
+    ],
+  },
+  knowledge: {
+    eyebrow: 'Community knowledge archive',
+    title: 'Living Knowledge Archive',
+    intro: 'A structured repository preserving Balinese sea-salt terminology, filtration methods, seasonal calendars, and ecological indicators.',
+    sections: [
+      {
+        title: 'Brine filtration & solar crystallization',
+        body: 'Step-by-step documentation of how seawater is concentrated through sun-dried coastal sand, leached into high-salinity brine (air tua), and crystallized naturally in timber troughs.',
+      },
+      {
+        title: 'Local terminology & oral glossary',
+        body: 'Preserving indigenous Balinese terms for tools, sand beds, weather signs, and crystal grades alongside English and German contextual notes.',
+      },
+      {
+        title: 'Tiered knowledge governance',
+        body: 'Records are categorized into public educational entries, community-reviewed cultural documentation, and restricted practitioner notes to prevent commercial misappropriation.',
+      },
+    ],
+  },
+  'ocean-journal': {
+    eyebrow: 'Community observations',
+    title: 'Ocean & Climate Journal',
+    intro: 'Field logs connecting grassroots coastal observations with broader conversations on marine conservation and climate variability.',
+    sections: [
+      {
+        title: 'Seasonal monsoon shifts',
+        body: 'Unpredictable out-of-season rainfall directly disrupts solar evaporation cycles, turning weeks of brine preparation into lost harvests for open-air coastal producers.',
+      },
+      {
+        title: 'Shoreline water quality & plastic runoff',
+        body: 'Because artisanal salt concentrates everything present in nearshore seawater, coastal waste management and marine protection are inseparable from food safety.',
+      },
+      {
+        title: 'Bridging lived observation and marine research',
+        body: 'Documenting date-stamped field notes from coastal practitioners to foster dialogue with oceanographers, environmental humanities scholars, and sustainability advocates.',
+      },
+    ],
+  },
+  voices: {
+    eyebrow: 'Listen and learn',
+    title: 'Voices of Salt',
+    intro: "An audio-visual space dedicated to first-person narratives, field soundscapes, and cross-cultural dialogue from Indonesia's coast.",
+    sections: [
+      {
+        title: 'Soundscapes of the shore',
+        body: 'Capturing the acoustic environment of traditional salt-making—ocean surf, wooden rakes on volcanic sand, and conversations at the drying beds.',
+      },
+      {
+        title: 'Practitioner perspectives',
+        body: 'First-hand reflections on pride in pure craftsmanship, the frustration of bureaucratic barriers, and hopes for younger coastal generations.',
+      },
+      {
+        title: 'Multilingual accessibility',
+        body: 'Preserving original Bahasa Indonesia and Balinese expressions with reviewed English and German subtitles for international cultural exchange.',
+      },
+    ],
+  },
+  'preservation-lab': {
+    eyebrow: 'Technology in service of culture',
+    title: 'Digital Preservation Lab',
+    intro: 'Applying lightweight, open web architecture to safeguard intangible maritime heritage and connect grassroots producers with global allies.',
+    sections: [
+      {
+        title: 'Offline-resilient field documentation',
+        body: 'Built with Next.js, TypeScript, and modular data schemas so coastal heritage records remain fast, accessible on low-bandwidth mobile devices, and easy to export.',
+      },
+      {
+        title: 'Responsible AI & bilingual workflows',
+        body: 'Using structured digital tools to assist with transcription, Indonesian-English-German glossary alignment, and metadata indexing under human editorial oversight.',
+      },
+      {
+        title: 'Open, durable digital commons',
+        body: 'Avoiding proprietary lock-in so cultural documentation stays portable, transparent, and usable by community educators and researchers alike.',
+      },
+    ],
+  },
+  'future-generations': {
+    eyebrow: 'Learning across generations',
+    title: 'Future Generations',
+    intro: 'Making coastal heritage tangible for students, young technologists, and emerging stewards of the ocean.',
+    sections: [
+      {
+        title: 'Ocean literacy through everyday salt',
+        body: 'Using a familiar kitchen staple to teach young learners how marine ecosystems, solar energy, geology, and local economies interlock.',
+      },
+      {
+        title: 'Youth & digital storytelling',
+        body: "Encouraging coastal youth to pair smartphone documentation and web tools with elders' environmental knowledge.",
+      },
+      {
+        title: 'Cross-cultural exchange',
+        body: 'Connecting Indonesian coastal stories with international cultural and environmental fellowships to inspire new models of heritage stewardship.',
+      },
+    ],
+  },
+  support: {
+    eyebrow: 'Work with the community',
+    title: 'Support the Community',
+    intro: 'Uyah-Uku welcomes interdisciplinary dialogue with cultural institutions, ocean researchers, and fair-value advocates.',
+    sections: [
+      {
+        title: 'Cultural & ocean residency exchange',
+        body: 'Developing comparative frameworks on coastal intangible heritage, small-scale marine livelihoods, and sustainable food systems between Indonesia and Europe.',
+      },
+      {
+        title: 'Fair-value & non-industrial pathways',
+        body: 'Exploring alternative recognition models—such as geographical indication, wellness/therapeutic positioning, and direct cultural patronage—for pure artisanal sea salt.',
+      },
+      {
+        title: 'Open research & documentation',
+        body: 'Collaborating with universities, NGOs, and archivists committed to ethical, community-first coastal documentation.',
+      },
+    ],
+  },
+  contact: {
+    eyebrow: 'Start a conversation',
+    title: 'Contact Uyah-Uku',
+    intro: 'For residency committees, marine researchers, cultural practitioners, and international collaborators interested in coastal heritage and ocean sustainability.',
+    sections: [
+      {
+        title: 'Project creator & coordinator',
+        body: 'Metha E Madethen — Independent Digital Builder & Micro-Entrepreneur (Jakarta / Bali Coastal Initiative, Indonesia).',
+      },
+      {
+        title: 'Residency & academic enquiries',
+        body: 'Available for cultural exchange, digital heritage archiving workshops, and interdisciplinary dialogues on coastal resilience and ocean literacy.',
+      },
+      {
+        title: 'Source code & live archive',
+        body: 'Explore the open repository at github.com/kingkongXbootcamp/uyah-uku-platform to inspect the platform architecture and documentation roadmap.',
+      },
+    ],
+  },
 };
