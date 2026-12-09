@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Waves, Sprout, Users, MapPin, Globe2 } from 'lucide-react';
 import { SectionHeading } from '@/components/section-heading';
 import { FeatureCard } from '@/components/feature-card';
@@ -15,10 +16,10 @@ export default function HomePage() {
     <>
       <section className='hero-surface relative isolate overflow-hidden text-white'>
         <div className='absolute inset-0 -z-10 opacity-40 wave-line' />
-        <div className='container-wide grid min-h-[650px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_.95fr]'>
+        <div className='container-wide grid min-h-[650px] items-center gap-12 py-20 lg:grid-cols-[1fr_1.05fr]'>
           <div className='max-w-2xl'>
             <p className='eyebrow text-seafoam'>Bali, Indonesia · Living coastal heritage</p>
-            <h1 className='display mt-7 text-6xl sm:text-7xl lg:text-[88px]'>
+            <h1 className='display mt-7 text-6xl sm:text-7xl lg:text-[84px]'>
               Every Grain
               <br />
               <span className='text-sand'>Has A Story.</span>
@@ -38,19 +39,24 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+
+          {/* Exhibition Showcase Card untuk uyah-uku-hero.webp*/}
           <div className='relative'>
-            <div className='absolute -inset-5 rounded-[2rem] border border-seafoam/20' />
-            <div className='relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/20 bg-gradient-to-br from-[#8BD3E6] via-[#087EAE] to-[#062B49] p-7 shadow-2xl'>
-              <div className='self-center text-center'>
-                <div className='mx-auto mb-5 grid h-36 w-36 place-items-center rounded-full border border-white/35 bg-white/10 backdrop-blur-sm'>
-                  <Waves size={76} strokeWidth={1} className='text-white' />
-                </div>
-                <p className='font-display text-3xl text-white'>People. Place. Practice.</p>
-                <p className='mt-2 text-sm text-white/70'>A living relationship with the sea.</p>
+            <div className='absolute -inset-4 rounded-[2rem] border border-seafoam/25 bg-white/5 blur-sm' />
+            <div className='relative overflow-hidden rounded-[1.5rem] border border-white/25 bg-white shadow-2xl'>
+              <div className='pt-4'>
+                <Image
+                  src='/images/uyah-uku-hero.webp'
+                  alt='Uyah-Uku — Code, Community & The Sea: Balinese Traditional Salt Farmer Emblem'
+                  width={1200}
+                  height={857}
+                  priority
+                  className='h-auto w-full object-contain'
+                />
               </div>
-              <div className='flex items-end justify-between border-t border-white/25 pt-4 text-xs text-white/75'>
-                <span>Traditional coastal knowledge</span>
-                <span>UYAH-UKU</span>
+              <div className='flex flex-wrap items-center justify-between gap-2 border-t border-ocean-950/10 bg-[#f4f9fb] px-6 py-3.5 text-xs text-ocean-950/75'>
+                <span className='font-semibold text-ocean-950'>Official Field &amp; Campaign Emblem</span>
+                <span className='rounded-full bg-ocean-950/10 px-3 py-1 font-medium text-ocean-950'>Bali Coastal Archive</span>
               </div>
             </div>
           </div>
@@ -147,7 +153,7 @@ export default function HomePage() {
 
       <section className='py-24'>
         <div className='container-wide grid items-center gap-12 lg:grid-cols-2'>
-          <div className='rounded-2xl bg-[#] p-D9F0F79 md:p-12'>
+          <div className='rounded-2xl bg-[#D9F0F7] p-9 md:p-12'>
             <MapPin className='text-ocean-800' size={30} />
             <p className='eyebrow mt-6 text-ocean-800'>Salt Atlas of Bali</p>
             <h2 className='display mt-3 text-5xl'>Knowledge is rooted in place.</h2>
