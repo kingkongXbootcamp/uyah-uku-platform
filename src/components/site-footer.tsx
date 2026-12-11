@@ -1,21 +1,27 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
+import { useLanguage } from '@/context/language-context';
 
 const platformLinks = [
-  { href: '/about', label: 'About' },
-  { href: '/salt-makers', label: 'Salt Makers' },
-  { href: '/salt-atlas', label: 'Salt Atlas' },
-  { href: '/stories', label: 'Stories' },
-  { href: '/knowledge', label: 'Knowledge Archive' },
-  { href: '/ocean-journal', label: 'Ocean Journal' },
-  { href: '/voices', label: 'Voices of Salt' },
-  { href: '/preservation-lab', label: 'Preservation Lab' },
-  { href: '/future-generations', label: 'Future Generations' },
-  { href: '/support', label: 'Support' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about', en: 'About', id: 'Tentang' },
+  { href: '/salt-makers', en: 'Salt Makers', id: 'Perajin Garam' },
+  { href: '/salt-atlas', en: 'Salt Atlas', id: 'Atlas Garam' },
+  { href: '/stories', en: 'Stories', id: 'Kisah' },
+  { href: '/knowledge', en: 'Knowledge Archive', id: 'Arsip Pengetahuan' },
+  { href: '/ocean-journal', en: 'Ocean Journal', id: 'Jurnal Laut' },
+  { href: '/voices', en: 'Voices of Salt', id: 'Suara Pesisir' },
+  { href: '/preservation-lab', en: 'Preservation Lab', id: 'Lab Pelestarian' },
+  { href: '/future-generations', en: 'Future Generations', id: 'Generasi Mendatang' },
+  { href: '/support', en: 'Support', id: 'Dukungan' },
+  { href: '/contact', en: 'Contact', id: 'Kontak' },
 ];
 
 export function SiteFooter() {
+  const { lang } = useLanguage();
+  const isId = lang === 'id';
+
   return (
     <footer className='border-t border-white/10 bg-ocean-950 text-white'>
       <div className='container-wide py-16'>
@@ -29,18 +35,20 @@ export function SiteFooter() {
               <span className='font-display text-2xl font-bold tracking-wide text-white'>UYAH-UKU</span>
             </div>
             <p className='mt-4 max-w-sm text-sm leading-7 text-white/70'>
-              Code, Community &amp; The Sea — Digital cultural heritage and coastal literacy platform preserving Bali&apos;s traditional solar sea-salt artisans.
+              {isId
+                ? 'Kode, Komunitas & Laut — Platform arsip warisan budaya digital dan literasi pesisir untuk merawat tradisi perajin garam laut alami Bali.'
+                : "Code, Community & The Sea — Digital cultural heritage and coastal literacy platform preserving Bali's traditional solar sea-salt artisans."}
             </p>
           </div>
 
           {/* Kolom 2: Navigasi Rute Arsip */}
           <div>
-            <p className='eyebrow text-seafoam'>Explore Archive</p>
+            <p className='eyebrow text-seafoam'>{isId ? 'Jelajahi Arsip' : 'Explore Archive'}</p>
             <ul className='mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-white/75'>
               {platformLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className='transition hover:text-sand'>
-                    {link.label}
+                    {isId ? link.id : link.en}
                   </Link>
                 </li>
               ))}
@@ -49,9 +57,10 @@ export function SiteFooter() {
 
           {/* Kolom 3: Kontak & Social Links (Ikon Warna Jreng Menyala) */}
           <div>
-            <p className='eyebrow text-seafoam'>Connect &amp; Collaborate</p>
+            <p className='eyebrow text-seafoam'>{isId ? 'Terhubung & Berkolaborasi' : 'Connect & Collaborate'}</p>
             <p className='mt-4 text-sm leading-6 text-white/70'>
-              Created &amp; engineered by <strong className='font-semibold text-white'>Metha E Madethen</strong>.
+              {isId ? 'Dirancang & dibangun oleh ' : 'Created & engineered by '}
+              <strong className='font-semibold text-white'>Metha E Madethen</strong>.
             </p>
             <div className='mt-5 flex flex-wrap items-center gap-3'>
               {/* Gmail — 4 Warna Asli + Glow Merah Menyala */}
@@ -111,14 +120,16 @@ export function SiteFooter() {
       {/* Baris Paling Bawah: Signature kingkongbootcamp-tech.webp */}
       <div className='border-t border-white/10 bg-[#041d32] py-6'>
         <div className='container-wide flex flex-col items-center justify-between gap-4 sm:flex-row'>
-          <p className='text-xs text-white/60'>&copy; {new Date().getFullYear()} UYAH-UKU &middot; Bali Coastal Cultural Heritage Initiative</p>
+          <p className='text-xs text-white/60'>
+            &copy; {new Date().getFullYear()} UYAH-UKU &middot; {isId ? 'Inisiatif Warisan Budaya Pesisir Bali' : 'Bali Coastal Cultural Heritage Initiative'}
+          </p>
           <a
             href='https://kingkongxbootcamp.github.io/metha-madethen/'
             target='_blank'
             rel='noopener noreferrer'
             className='flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 transition hover:border-white/25 hover:bg-white/10'
           >
-            <span className='text-[11px] uppercase tracking-wider text-white/60'>Built by</span>
+            <span className='text-[11px] uppercase tracking-wider text-white/60'>{isId ? 'Dibangun oleh' : 'Built by'}</span>
             <Image src='/images/kingkongbootcamp-tech.webp' alt='Kingkong Bootcamp Tech' width={140} height={36} className='h-7 w-auto object-contain' />
           </a>
         </div>
