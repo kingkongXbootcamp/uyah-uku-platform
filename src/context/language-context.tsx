@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
 export type Language = 'en' | 'id';
 
@@ -17,25 +17,17 @@ const LanguageContext = createContext<LanguageContextType>({
 });
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>('en');
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem('uyah-uku-lang');
-    if (saved === 'en' || saved === 'id') {
-      setLangState(saved);
-    }
-  }, []);
-
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    window.localStorage.setItem('uyah-uku-lang', newLang);
-  };
+  const [lang, setLang] = useState<Language>('en');
 
   const toggleLang = () => {
-    setLang(lang === 'en' ? 'id' : 'en');
+    setLang((prev) => (prev === 'en' ? 'id' : 'en'));
   };
 
-  return <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
 export function useLanguage() {
